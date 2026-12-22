@@ -1,0 +1,40 @@
+LINK
+5 7 5
+
+# Segment definitions
+.text1  1000 001E RP
+.text2  2000 0010 RP
+.text3  3000 0010 RP
+.text4  4000 0010 RP
+.bss1  20000 0020 RW # Not referenced -> Discarded
+
+# Symbols
+main         0000 1 D
+func2        0000 2 D
+func3        0000 3 D
+func4        0000 4 D
+buf1         0000 5 D # Not referenced by any reloc -> .bss1 is discarded
+func7        0000 0 U
+func8        0000 0 U
+
+# Relocations
+0006 1 2 AS4   # main  -> func2
+0010 1 3 AS4   # main  -> func3
+0018 1 4 AS4   # main  -> func4
+
+0008 2 6 AS4   # func2 -> func7
+
+0008 3 7 AS4   # func3 -> func8
+
+
+# Data for segment .text1
+6D61696E1111000000001111111111110000000011111111000000001111
+
+# Data for segment .text2
+66756E63322222220000000022222222
+
+# Data for segment .text3
+66756E63330033330000000033333333
+
+# Data for segment .text4
+66756E63344444440000000044444444

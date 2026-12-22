@@ -1,0 +1,21 @@
+LINK
+1 6 2
+
+# Segment definitions
+.text 5000 003C RP
+
+# Symbols
+open   0000 1 D
+close  0014 1 D
+read   0028 1 D
+write  0034 1 D
+errno  0000 0 U
+malloc 0000 0 U
+
+# Relocations
+0004 1 5 AS4   # open -> errno
+002E 1 6 AS4   # read -> malloc
+
+
+# Data for segment .text
+6F70656E00000000EEEEEEEEEEEEEEEEEEEEEEEE636C6F7365EEEEEEEEEEEEEEEEEEEEEEEEEEEEEE72656164EEEE00000000EEEE7772697465EEEEEE

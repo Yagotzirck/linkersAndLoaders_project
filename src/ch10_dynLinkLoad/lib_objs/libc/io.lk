@@ -1,0 +1,22 @@
+LINK
+1 6 3
+
+# Segment definitions
+.text 5000 004C RP
+
+# Symbols
+open   0000 1 D
+close  0024 1 D
+read   0038 1 D
+write  0044 1 D
+errno  0000 0 U
+malloc 0000 0 U
+
+# Relocations
+0007 1 1 GA4   # open -> GOT distance
+0014 1 5 GP4   # open -> errno
+003E 1 6 GP4   # read -> malloc
+
+
+# Data for segment .text
+6F70656EEEEEEE00000000EEEEEEEEEEEEEEEEEE00000000EEEEEEEEEEEEEEEEEEEEEEEE636C6F7365EEEEEEEEEEEEEEEEEEEEEEEEEEEEEE72656164EEEE00000000EEEE7772697465EEEEEE

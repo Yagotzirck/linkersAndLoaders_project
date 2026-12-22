@@ -1,0 +1,28 @@
+LINK
+# numSegments numSymbols numRelocations
+2 5 5
+
+# Segment definitions
+# Format: segName offset length properties
+.text  7000 0040 RP
+.bss  10000 0020 RW
+
+
+# Symbols
+# Format: symName value segRef properties
+main    0000 1 D
+usage   0010 1 D
+buf	0000 2 D
+foo	0000 0 U
+fname   0000 0 U
+
+# Relocations
+# Format: loc segRef objRef properties
+0006 1 2 RS4   # main  -> usage
+0020 1 1 GA4   # usage -> GOT distance
+0028 1 2 GR4   # usage -> buf
+0032 1 5 GP4   # usage -> fname
+0038 1 1 RS4   # usage -> foo
+
+# Data for segment .text
+6D61696E111100000000111111111111757361676511111111111111111111110000000011111111000000001111111111110000000011110000000011111111

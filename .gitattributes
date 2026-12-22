@@ -1,0 +1,2 @@
+# Preserve Unix (LF) line endings for .lk files
+*.lk text eol=lf

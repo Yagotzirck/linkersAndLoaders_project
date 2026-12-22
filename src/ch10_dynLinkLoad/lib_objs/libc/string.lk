@@ -1,0 +1,19 @@
+LINK
+1 5 2
+
+# Segment definitions
+.text 2000 0036 RP
+
+# Symbols
+strcpy  0000 1 D
+strlen  001C 1 D
+memcmp  0028 1 D
+malloc  0000 0 U
+free    0000 0 U
+
+# Relocations
+000A 1 4 GP4   # strcpy -> malloc
+0030 1 5 GP4   # memcmp -> free
+
+# Data for segment .text
+737472637079BBBBBBBB00000000BBBBBBBBBBBBBBBBBBBBBBBBBBBB7374726C656EBBBBBBBBBBBB6D656D636D70BBBB00000000BBBB

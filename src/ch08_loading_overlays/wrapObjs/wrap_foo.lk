@@ -1,0 +1,15 @@
+LINK
+1 2 1
+
+# Segment definitions
+.text 7300 0033 RP
+
+# Symbols
+wrap_foo 0000 1 D
+real_foo 0000 0 U
+
+# Relocations
+0010 1 2 AS4   # wrap_foo -> real_foo
+
+# Data for segment .text
+777261705F666F6F44444444444444440000000044444444444444444444444444444444444444444444444444444444444444

@@ -1,0 +1,31 @@
+LINK
+4 5 3
+
+# Segment definitions
+.text5  5000 0010 RP
+.text6  6000 0010 RP
+.text7  7000 0010 RP
+.bss7  21000 0020 RW
+
+# Symbols
+func5        0000 1 D
+func6        0000 2 D
+func7        0000 3 D
+buf7         0000 4 D
+func10       0000 0 U
+
+
+# Relocations
+0008 1 2 RS4   # func5 -> func6
+0008 2 5 AS4   # func6 -> func10
+0008 3 4 R4    # func7 -> buf7
+
+
+# Data for segment .text5
+66756E63355555550000000055555555
+
+# Data for segment .text6
+66756E63366666660000000066666666
+
+# Data for segment .text7
+66756E63377777770000000077777777

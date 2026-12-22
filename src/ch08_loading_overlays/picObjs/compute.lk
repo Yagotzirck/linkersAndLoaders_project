@@ -1,0 +1,22 @@
+LINK
+1 5 5
+
+# Segment definitions
+.text 7200 0038 RP
+
+# Symbols
+compute 0000 1 D
+foo     0000 0 U
+count   0000 0 U
+fname   0000 0 U
+buf	0000 0 U
+
+# Relocations
+0009 1 1 RS4   # compute -> foo
+0015 1 1 GA4   # compute -> GOT distance
+0024 1 3 GP4   # compute -> count
+002A 1 4 GP4   # compute -> fname
+0032 1 5 GP4   # compute -> buf
+
+# Data for segment .text
+636F6D7075746533330000000033333333333333330000000033333333000000003333330000000033330000000033333333000000003333

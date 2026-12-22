@@ -1,0 +1,46 @@
+LINK
+# numSegments numSymbols numRelocations
+2 7 6
+
+# Segment definitions
+# Format: segName offset length properties
+.text 7000 0040 RP
+.data 8000 0010 RWP
+
+# Symbols
+# Format: symName value segRef properties
+main    0000 1 D
+MAGIC	0004 2 D
+COUNT	0008 2 D
+puts    0000 0 U
+strcpy  0000 0 U
+rand    0000 0 U
+buffer  0200 0 U
+
+
+# Relocations
+# Format: loc segRef objRef properties
+0006 1 4 AS4   # main -> puts
+0012 1 5 AS4   # main -> strcpy
+0020 1 6 AS4   # main -> rand
+
+# Testing absolute segment relocs
+# Imaginary global int 'MAGIC' located at .data + 4
+# (little endian; the addend 4 is stored at the
+#  relocation site at offset 0x28)
+0028 1 2  A4
+
+# Testing relative segment relocs
+# Imaginary global int 'COUNT' located at .data + 8
+# (little endian; the addend 8 is stored at the
+#  relocation site at offset 0x32)
+0032 1 2  R4
+
+# Relocation to address a common block symbol
+0039 1 7 RS4   # main -> buffer
+
+# Data for segment .text
+6D61696E111100000000111111111111111100000000111111111111111111110000000011111111040000001111111111110800000011111100000000111111
+
+# Data for segment .data
+DDDDDDDDEFBEADDE05000000DDDDDDDD

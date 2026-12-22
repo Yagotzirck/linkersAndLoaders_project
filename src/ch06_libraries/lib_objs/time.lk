@@ -1,0 +1,19 @@
+LINK
+1 5 2
+
+# Segment definitions
+.text 6000 0035 RP
+
+# Symbols
+time   0000 1 D
+clock  0014 1 D
+sleep  0028 1 D
+write  0000 0 U
+errno  0000 0 U
+
+# Relocations
+0024 1 4 AS4   # clock -> write
+002F 1 5 AS4   # sleep -> errno
+
+# Data for segment .text
+74696D65FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF636C6F636BFFFFFFFFFFFFFFFFFFFFFF00000000736C656570FFFF00000000FFFF

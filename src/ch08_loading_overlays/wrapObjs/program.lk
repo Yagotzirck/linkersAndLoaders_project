@@ -1,0 +1,25 @@
+LINK
+# numSegments numSymbols numRelocations
+1 4 3
+
+# Segment definitions
+# Format: segName offset length properties
+.text 7000 0040 RP
+
+
+# Symbols
+# Format: symName value segRef properties
+main    0000 1 D
+usage   0010 1 D
+foo	0000 0 U
+printf	0000 0 U
+
+
+# Relocations
+# Format: loc segRef objRef properties
+0006 1 2 AS4   # main  -> usage
+0020 1 4 AS4   # usage -> printf
+0032 1 3 AS4   # usage -> foo
+
+# Data for segment .text
+6D61696E111100000000111111111111757361676511111111111111111111110000000011111111111111111111111111110000000011111111111111111111

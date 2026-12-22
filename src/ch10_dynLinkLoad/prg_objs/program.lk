@@ -1,0 +1,23 @@
+LINK
+2 6 4
+
+# Segment definitions
+.text 7000 0040 RP
+.bss  9000 0020 RW
+
+# Symbols
+main         0000 1 D
+usage        0010 1 D
+frameBuffer  0000 2 D
+drawLine     0000 0 U
+loadImage    0000 0 U
+screenWidth  0000 0 U
+
+# Relocations
+0006 1 2 RS4   # main  -> usage
+0020 1 4 AS4   # usage -> drawLine
+0028 1 5 AS4   # usage -> loadImage
+0030 1 6 RS4   # usage -> screenWidth
+
+# Data for segment .text
+6D61696E111100000000111111111111757361676511111111111111111111110000000011111111000000001111111100000000111111111111111111111111

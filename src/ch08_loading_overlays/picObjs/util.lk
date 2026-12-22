@@ -1,0 +1,27 @@
+LINK
+2 5 6
+
+# Segment definitions
+.text 7100 003C RP
+.data 8000 0008 RWP
+
+# Symbols
+helper     0000 1 D
+foo        0024 1 D
+num_files  0000 2 D # Not referenced directly (static var); GR4 reaches it via .data + 0
+count      0004 2 D # Also GR4, but we want it to be a global var (compute.lk accesses it)
+fname      0020 0 U # Common block
+
+# Relocations
+0008 1 1 R4    # helper -> foo
+0010 1 1 GA4   # helper -> GOT distance
+001A 1 5 GP4   # helper -> fname
+0029 1 1 GA4   # foo    -> GOT distance
+002F 1 2 GR4   # foo    -> count
+0035 1 2 GR4   # foo    -> num_files
+
+# Data for segment .text
+68656C706572222224000000222222220000000022222222222200000000222222222222666F6F222200000000222204000000222200000000222222
+
+# Data for segment .data
+0A00000001000000	# num_files = 10, count = 1

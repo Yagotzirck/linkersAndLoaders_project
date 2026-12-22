@@ -1,0 +1,21 @@
+LINK
+1 6 3
+
+# Segment definitions
+.text 1000 0036 RP
+
+# Symbols
+printf   0000 1 D
+puts     0018 1 D
+putchar  002C 1 D
+write    0000 0 U
+strlen   0000 0 U
+malloc   0000 0 U
+
+# Relocations
+0007 1 4 GP4   # printf -> write
+001C 1 5 GP4   # puts -> strlen
+0030 1 6 GP4   # putchar -> malloc
+
+# Data for segment .text
+7072696E7466AA00000000AAAAAAAAAAAAAAAAAAAAAAAAAA7075747300000000AAAAAAAAAAAAAAAAAAAAAAAA7075746300000000AAAA

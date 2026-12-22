@@ -1,0 +1,21 @@
+LINK
+1 5 4
+
+# Segment definitions
+.text 7300 0033 RP
+
+# Symbols
+io_test 0000 1 D
+open    0000 0 U
+read    0000 0 U
+write   0000 0 U
+close   0000 0 U
+
+# Relocations
+0009 1 2 AS4   # io_test -> open
+0014 1 3 AS4   # io_test -> read
+001E 1 4 AS4   # io_test -> write
+0028 1 5 AS4   # io_test -> close
+
+# Data for segment .text
+696F5F746573744444000000004444444444444400000000444444444444000000004444444444440000000044444444444444

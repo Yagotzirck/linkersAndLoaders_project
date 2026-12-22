@@ -1,0 +1,19 @@
+LINK
+1 5 2
+
+# Segment definitions
+.text 3000 0034 RP
+
+# Symbols
+abs    0000 1 D
+atoi   0014 1 D
+rand   0028 1 D
+srand  0000 0 U
+malloc 0000 0 U
+
+# Relocations
+0018 1 4 GP4   # atoi -> srand
+002C 1 5 GP4   # rand -> malloc
+
+# Data for segment .text
+616273CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC61746F6900000000CCCCCCCCCCCCCCCCCCCCCCCC72616E6400000000CCCCCCCC

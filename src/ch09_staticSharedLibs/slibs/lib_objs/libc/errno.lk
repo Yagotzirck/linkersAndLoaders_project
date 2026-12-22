@@ -1,0 +1,14 @@
+LINK
+1 1 0
+
+# Segment definitions
+.data 8000 0004 RWP
+
+# Symbols
+errno  0000 1 D
+
+# Relocations
+# None
+
+# Data for segment .data
+DEADCAFE
