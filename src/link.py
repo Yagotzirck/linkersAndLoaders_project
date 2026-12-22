@@ -54,7 +54,7 @@ def printUsageMsg(scriptName:str) -> None:
         f"{SSLIBSMARKER} specifies the list of static shared library names (part of\n"
         "Chapter 9's static shared libraries project);\n\n"
         
-        f"{DSLIBSMARKER} specifies the list of static shared library names (part of\n"
+        f"{DSLIBSMARKER} specifies the list of dynamic shared library names (part of\n"
         "Chapter 10's dynamic shared libraries project);\n\n"
 
         f"{WRAPMARKER} specifies the list of symbols to replace with a\n"
